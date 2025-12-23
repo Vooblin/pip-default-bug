@@ -1,0 +1,27 @@
+module(name = "root_mod")
+
+bazel_dep(name = "dep_mod")
+local_path_override(
+    module_name = "dep_mod",
+    path = "../dep_mod",
+)
+
+bazel_dep(name = "rules_python", version = "1.7.0")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.defaults(python_version = "3.12")
+python.toolchain(python_version = "3.12")
+
+# pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+# pip.default(
+#     arch_name = "aarch64",
+#     config_settings = ["//:a"],
+#     os_name = "osx",
+#     platform = "plat_a",
+# )
+# pip.default(
+#     arch_name = "aarch64",
+#     config_settings = ["//:b"],
+#     os_name = "osx",
+#     platform = "plat_b",
+# )

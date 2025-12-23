@@ -1,0 +1,31 @@
+module(name = "dep_mod")
+
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
+bazel_dep(name = "rules_python", version = "1.7.0")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.defaults(python_version = "3.12")
+python.toolchain(python_version = "3.12")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.default(
+    arch_name = "aarch64",
+    config_settings = ["//:a"],
+    os_name = "osx",
+    platform = "plat_a",
+)
+pip.default(
+    arch_name = "aarch64",
+    config_settings = ["//:b"],
+    os_name = "osx",
+    platform = "plat_b",
+)
+pip.parse(
+    hub_name = "python_deps",
+    python_version = "3.12",
+    requirements_by_platform = {
+        "//:requirements_lock_a.txt": "plat_a",
+        "//:requirements_lock_b.txt": "plat_b",
+    },
+)
+use_repo(pip, "python_deps")
